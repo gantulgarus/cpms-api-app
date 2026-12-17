@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\BudgetImportController;
 use App\Http\Controllers\Api\ChecklistController;
 use App\Http\Controllers\Api\ConcreteOrderController;
 use App\Http\Controllers\Api\ContractorController;
+use App\Http\Controllers\Api\ContractorAttendanceController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\ExtensionRequestController;
 use App\Http\Controllers\Api\IssueController;
@@ -66,6 +67,10 @@ Route::prefix('v1')->group(function () {
         Route::patch('users/{user}', [UserController::class, 'update']);
         Route::post('users/{user}/reset-password', [UserController::class, 'resetPassword']);
         Route::delete('users/{user}', [UserController::class, 'deactivate']);
+
+        // --- Гүйцэтгэгчийн ирц ---
+        Route::get('attendance', [ContractorAttendanceController::class, 'index']);
+        Route::post('attendance/{action}', [ContractorAttendanceController::class, 'record'])->whereIn('action', ['check-in', 'check-out']);
 
         // --- Гүйцэтгэгч ба тэдний нэвтрэх эрх ---
         Route::get('contractors', [ContractorController::class, 'index']);
